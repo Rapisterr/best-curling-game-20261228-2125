@@ -1,0 +1,55 @@
+/* Granite Glow Curling Club — page shell.
+   The whole game is drawn on one 1280x480 canvas so it fits a desktop
+   window (and a screenshot) exactly, with no scrolling and no assets. */
+
+:root {
+  --night: #071423;
+  --night-deep: #040b16;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background:
+    radial-gradient(1100px 420px at 50% -10%, #123a4d 0%, transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--night-deep) 100%);
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+#stage {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+canvas#ice {
+  width: min(100vw, calc(100vh * 1280 / 480));
+  height: auto;
+  aspect-ratio: 1280 / 480;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(150, 220, 255, 0.18);
+  cursor: crosshair;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas#ice:focus-visible {
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 209, 102, 0.85);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
